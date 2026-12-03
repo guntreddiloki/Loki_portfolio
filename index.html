@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lokeswari Guntreddi | Portfolio</title>
+<style>
+:root{
+  --bg:#0f1420; --surface:#171e2e; --text:#e8ecf5; --muted:#9aa5bd;
+  --accent:#4fd1c5; --border:#26304a;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#f6f8fc;--surface:#ffffff;--text:#141a2a;--muted:#55607a;--accent:#0f8b80;--border:#dbe1ee}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+section{padding:72px 20px}
+.wrap{max-width:1040px;margin:0 auto}
+h2{font-size:2rem;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:32px}
+.btn{display:inline-block;padding:10px 20px;border-radius:8px;border:1px solid var(--accent);font-weight:600;cursor:pointer;background:none;color:var(--text);font-size:1rem}
+.btn.primary{background:var(--accent);color:#06201d}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Navbar */
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top,0px)}
+.nav-in{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;font-size:1.2rem;color:var(--accent)}
+.links{display:flex;gap:22px;align-items:center}
+.links a:hover{color:var(--accent)}
+.menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:6px;font-size:1rem}
+@media(max-width:760px){
+  .menu-btn{display:block}
+  .links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--border);align-items:flex-start}
+  .links.open{display:flex}
+}
+
+/* Home */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;min-height:80vh}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:6px 0 16px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);max-width:52ch;margin-bottom:24px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.photo{width:100%;max-width:340px;aspect-ratio:1;border-radius:50%;border:3px solid var(--accent);object-fit:cover;object-position:50% 20%;justify-self:center;background:var(--surface);display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;min-height:auto}.hero p{margin-inline:auto}.hero .btns{justify-content:center}.photo{order:-1;max-width:220px}}
+
+/* About */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:24px 0 40px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
+.stat b{display:block;font-size:2rem;color:var(--accent)}
+.stat span{color:var(--muted)}
+.timeline{list-style:none;border-left:2px solid var(--border);margin-left:8px}
+.timeline li{position:relative;padding:0 0 28px 24px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.timeline small{color:var(--accent);font-weight:600}
+.timeline h4{font-size:1.1rem}
+.timeline p{color:var(--muted)}
+
+/* Skills */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;list-style:none;margin-bottom:32px}
+.grid li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 8px;text-align:center;font-size:.95rem}
+.grid .ico{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 8px;border-radius:10px;background:var(--bg);color:var(--accent);font-weight:700}
+h3{margin:0 0 14px;font-size:1.2rem}
+
+/* Projects */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card .cover{aspect-ratio:16/9;background:linear-gradient(135deg,var(--accent),var(--border));display:grid;place-items:center;font-weight:700;color:#06201d}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card p{color:var(--muted);flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.tags li{font-size:.8rem;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--accent);color:var(--accent)}
+.card .acts{display:flex;gap:10px}
+.card .acts .btn{padding:7px 14px;font-size:.9rem}
+.hidden{display:none}
+.more{text-align:center;margin-top:28px}
+
+/* GitHub */
+.gh-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:24px}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);gap:3px;overflow-x:auto;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.cal i{width:12px;height:12px;border-radius:2px;background:var(--border)}
+.cal i.l1{background:color-mix(in srgb,var(--accent) 30%,var(--border))}
+.cal i.l2{background:color-mix(in srgb,var(--accent) 55%,var(--border))}
+.cal i.l3{background:color-mix(in srgb,var(--accent) 80%,var(--border))}
+.cal i.l4{background:var(--accent)}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+.cl{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.cl a,.cl div{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+.cl a:hover{border-color:var(--accent)}
+.cl small{display:block;color:var(--muted)}
+form{display:flex;flex-direction:column;gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
+input,textarea{padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit}
+textarea{min-height:120px;resize:vertical}
+footer{text-align:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom,0px));color:var(--muted);border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a href="#home" class="logo">Lokeswari.dev</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+    <div class="links" id="links">
+      <a href="#home">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="Lokeswari_Guntreddi_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="wrap hero">
+    <div>
+      <p>Hello, I am</p>
+      <h1>Lokeswari Guntreddi, <span>Python Full Stack Developer</span></h1>
+      <p>Electronics and Communication Engineering graduate from Parvathipuram (Manyam), Andhra Pradesh, with hands-on experience in the Python stack and image processing. I build full-stack web apps with Django and REST APIs. Open to entry-level SDE roles.</p>
+      <div class="btns">
+        <!-- View opens Drive link in a new tab; Download uses the download attribute -->
+        <a class="btn primary" href="Lokeswari_Guntreddi_Resume.pdf" target="_blank" rel="noopener">View Resume</a>
+        <a class="btn" href="Lokeswari_Guntreddi_Resume.pdf" download>Download Resume</a>
+      </div>
+    </div>
+    <img class="photo" src="photo.jpg" alt="Lokeswari Guntreddi">
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <h2>About Me</h2>
+    <p class="sub">Electronics and Communication Engineering graduate who learns by building. I enjoy backend development, database design and applying image processing to real problems.</p>
+    <div class="stats">
+      <div class="stat"><b>43 dB</b><span>PSNR achieved in image de-hazing project</span></div>
+      <div class="stat"><b>2</b><span>projects built (Django + image processing)</span></div>
+      <div class="stat"><b>2</b><span>certifications: Python, Embedded Systems</span></div>
+    </div>
+    <h3>Education</h3>
+    <ol class="timeline">
+      <li><small>Sep 2022 to May 2026</small><h4>Graduation in Electronics and Communication Engineering</h4><p>Andhra University, Visakhapatnam. Score: 71.0%.</p></li>
+      <li><small>Nov 2020 to May 2022</small><h4>Intermediate (12th), MPC</h4><p>Narayana Junior College, Visakhapatnam. Score: 92.2%.</p></li>
+    </ol>
+    <h3 style="margin-top:36px">Experience</h3>
+    <ol class="timeline">
+      <li><small>Apr 2025 to Jun 2025</small><h4>Full Stack Development with Python (Intern)</h4><p>SmartBridge Educational Services Pvt. Ltd., Visakhapatnam. Built responsive Django web apps and RESTful APIs, designed and optimized SQL schemas, and secured endpoints with JWT authentication.</p></li>
+    </ol>
+    <h3 style="margin-top:36px">Certifications</h3>
+    <ul class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <li>Python Certification<br><small style="color:var(--muted)">APSSDC</small></li>
+      <li>Embedded Systems Certification<br><small style="color:var(--muted)">Tech Team Solutions</small></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">The technologies and tools used to build the projects below. Also: REST APIs, Data Structures (DSA) and OOPs.</p>
+    <h3>Tech skills</h3>
+    <ul class="grid" id="techGrid"></ul>
+    <h3>Tools</h3>
+    <ul class="grid" id="toolGrid"></ul>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Two projects, each with the stack used.</p>
+    <div class="cards" id="cards"></div>
+    <div class="more"><button class="btn" id="moreBtn">View more projects</button></div>
+  </div>
+</section>
+
+<!-- GITHUB -->
+<section id="github">
+  <div class="wrap">
+    <h2>GitHub Stats</h2>
+    <p class="sub">Live data from github.com/guntreddiloki.</p>
+    <div class="gh-stats" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <img style="width:100%;border-radius:12px" alt="GitHub stats" src="https://github-readme-stats.vercel.app/api?username=guntreddiloki&show_icons=true&theme=transparent&hide_border=true&title_color=4fd1c5&icon_color=4fd1c5&text_color=9aa5bd">
+      <img style="width:100%;border-radius:12px" alt="Top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=guntreddiloki&layout=compact&theme=transparent&hide_border=true&title_color=4fd1c5&text_color=9aa5bd">
+    </div>
+    <div class="cal" style="display:block;text-align:center"><img style="max-width:100%" alt="Contribution calendar" src="https://ghchart.rshah.org/4fd1c5/guntreddiloki"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Contact</h2>
+      <p class="sub">Open to entry-level Software Development Engineer roles. Reach out any time.</p>
+      <div class="cl"><div><small>Location</small>Parvathipuram (Manyam), Andhra Pradesh, India</div>
+        <a href="https://linkedin.com/in/lokeswari-guntreddi-0679202a4" target="_blank" rel="noopener"><small>LinkedIn</small>linkedin.com/in/lokeswari-guntreddi-0679202a4</a>
+        <a href="https://github.com/guntreddiloki" target="_blank" rel="noopener"><small>GitHub</small>github.com/guntreddiloki</a>
+        <a href="mailto:guntreddiloki1807@gmail.com"><small>Email</small>guntreddiloki1807@gmail.com</a>
+        <a href="tel:+917569146586"><small>Phone</small>+91 75691 46586</a>
+      </div>
+    </div>
+    <div>
+      <h3>Send a message</h3>
+      <form id="cf">
+        <label>Name<input name="name" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="btn primary" type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>Designed and built by Lokeswari Guntreddi.</footer>
+
+<script>
+// Mobile menu
+const menuBtn=document.getElementById('menuBtn'),links=document.getElementById('links');
+menuBtn.addEventListener('click',()=>{const o=links.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A')links.classList.remove('open')});
+
+// Skills: swap the 2-letter badge for real logos, e.g. <img src="https://cdn.simpleicons.org/react" width="28">
+const tech=[["py","Python","Python"],["js","JavaScript","JavaScript"],["html5","HTML","HTML5"],["css3","CSS","CSS3"],["react","React.js","React"],["django","Django","Django"],["mysql","SQL","SQL"],["mathworks","MATLAB","MATLAB"]];
+const tools=[["git","Git","Git"],["github","GitHub","GitHub"],["vscode","VS Code","Visual Studio Code"],["jsonwebtokens","JWT","JWT"]];
+const fill=(id,arr)=>document.getElementById(id).innerHTML=arr.map(([s,n])=>`<li><div class="ico"><img src="https://cdn.simpleicons.org/${s}" alt="" width="28" height="28" onerror="this.replaceWith(document.createTextNode('${n.slice(0,2)}'))"></div>${n}</li>`).join('');
+fill('techGrid',tech);fill('toolGrid',tools);
+
+// Projects: first 3 visible, rest behind the button
+const projects=[
+  {t:"Image De-hazing using Digital Image Processing and Multi-scale Fusion",d:"MATLAB project that removes haze to improve image clarity and visibility. Uses white balancing and gamma/contrast enhancement, luminance, chromaticity and saliency weights, and Gaussian and Laplacian pyramids to preserve edges and textures. Achieved 3.37 MSE and 43 dB PSNR.",s:["MATLAB","Image Processing","Multi-scale Fusion","MSE","PSNR"],g:"https://github.com/guntreddiloki",l:""},
+  {t:"Online Movie Ticket Booking",d:"Full-stack booking app with secure JWT login, simulated payments and responsive pages. Backend built with Django REST Framework and SQL.",s:["Python","Django","DRF","JWT","SQL"],g:"https://github.com/guntreddiloki",l:""}
+];
+const cards=document.getElementById('cards');
+cards.innerHTML=projects.map((p,i)=>`
+<article class="card${i>2?' hidden':''}">
+  <div class="cover">${p.t}</div>
+  <div class="body"><h3>${p.t}</h3><p>${p.d}</p>
+  <ul class="tags">${p.s.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div class="acts"><a class="btn" href="${p.g}" target="_blank" rel="noopener">GitHub</a>${p.l?`<a class="btn primary" href="${p.l}" target="_blank" rel="noopener">Live Demo</a>`:''}</div></div>
+</article>`).join('');
+const moreBtn=document.getElementById('moreBtn');
+if(projects.length<=3)moreBtn.parentElement.remove();
+moreBtn.addEventListener('click',()=>{
+  const hid=cards.querySelectorAll('.hidden');
+  if(hid.length){hid.forEach(c=>c.classList.remove('hidden'));moreBtn.textContent='View fewer projects'}
+  else{cards.querySelectorAll('.card').forEach((c,i)=>i>2&&c.classList.add('hidden'));moreBtn.textContent='View more projects'}
+});
+
+
+// Contact form: opens your email app with the message filled in (no service needed).
+// For direct delivery, switch to Formspree/EmailJS/Netlify Forms.
+document.getElementById('cf').addEventListener('submit',e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const body=`${f.get('message')}\n\nFrom: ${f.get('name')} (${f.get('email')})`;
+  location.href=`mailto:guntreddiloki1807@gmail.com?subject=${encodeURIComponent('Portfolio message from '+f.get('name'))}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
